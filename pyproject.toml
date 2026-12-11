@@ -1,0 +1,29 @@
+[project]
+name = "llm-model-selector"
+version = "0.1.0"
+description = "Hardware-aware LLM model selector and benchmark framework"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "huggingface-hub>=0.25",
+    "requests>=2.31",
+    "rich>=13.0",
+    "py-cpuinfo>=9.0",
+    "psutil>=5.9",
+    "tqdm>=4.65",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.scripts]
+llm-select = "llm_model_selector.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4",
+]
